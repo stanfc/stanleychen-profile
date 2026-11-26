@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import catGif from '../assets/cat-roll.gif';
+import yarnImg from '../assets/yarn.svg';
 
 const Pet = ({ currentLang }) => {
   const petRef = useRef(null);
@@ -148,7 +149,7 @@ const Pet = ({ currentLang }) => {
     <div className="pet-container" ref={containerRef}>
       {/* 毛線球 */}
       <div className="yarn-ball" onClick={handleHouseClick} style={{ cursor: 'pointer' }}>
-        <div className="yarn-icon">🧶</div>
+        <img src={yarnImg} alt="" className="yarn-icon" draggable="false" />
         <div className="yarn-status">
           {isFollowingCursor ? content[currentLang].summonCat : content[currentLang].freeCat}
         </div>

@@ -1,5 +1,6 @@
 import React from 'react';
 import { getSkillsData } from '../data/skills';
+import Icon from './Icon';
 
 const TechnicalSkills = ({ currentLang }) => {
   const data = getSkillsData();
@@ -9,7 +10,7 @@ const TechnicalSkills = ({ currentLang }) => {
   return (
     <div className="card full-width">
       <h2>
-        <div className="section-icon">🛠️</div>
+        <div className="section-icon"><Icon name="wrench" size={18} /></div>
         <span>{content.title}</span>
       </h2>
       <div className="skills-categories">

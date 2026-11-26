@@ -1,6 +1,8 @@
 import React, { useEffect, useRef } from 'react';
-import ReactMarkdown from 'react-markdown';
 import { getExperienceData } from '../data/experience';
+import Icon from './Icon';
+import LinkButton from './LinkButton';
+import ExpandableDetails from './ExpandableDetails';
 
 const Experience = ({ currentLang }) => {
   const gridRef = useRef(null);
@@ -21,27 +23,21 @@ const Experience = ({ currentLang }) => {
   return (
     <div className="card full-width">
       <h2>
-        <div className="section-icon">🏆</div>
+        <div className="section-icon"><Icon name="trophy" size={18} /></div>
         <span>{content.title}</span>
       </h2>
       <div className="experience-grid" ref={gridRef}>
         {content.items.map((item, idx) => (
           <div key={idx} className="timeline-item">
             <div className="timeline-date">{item.date}</div>
-            <div className="timeline-title tooltip-container">
-              {item.title} 💬
-              <div className="tooltip">
-                <ReactMarkdown>{item.tooltip}</ReactMarkdown>
-              </div>
-            </div>
+            <div className="timeline-title">{item.title}</div>
             <div className="timeline-description">
               <div dangerouslySetInnerHTML={{ __html: item.content }} />
+              <ExpandableDetails markdown={item.tooltip} currentLang={currentLang} />
               {item.links && item.links.length > 0 && (
                 <div className="project-link">
                   {item.links.map((link, li) => (
-                    <a key={li} href={link.url} target="_blank" rel="noopener noreferrer" className="link-button">
-                      {link.label}
-                    </a>
+                    <LinkButton key={li} href={link.url}>{link.label}</LinkButton>
                   ))}
                 </div>
               )}

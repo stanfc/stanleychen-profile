@@ -1,5 +1,6 @@
 import React from 'react';
 import profileImage from '../assets/profile_image.jpg';
+import Icon from './Icon';
 
 const Header = ({ currentLang }) => {
   const content = {
@@ -23,18 +24,14 @@ const Header = ({ currentLang }) => {
         className="profile-img"
         loading="eager"
         decoding="async"
-        onError={(e) => {
-          console.error('Image failed to load:', e.target.src);
-        }}
-        onLoad={() => {
-          console.log('Image loaded successfully');
-        }}
       />
-      <h1 className="name">{content[currentLang].name}</h1>
-      <p className="title">{content[currentLang].title}</p>
+      <div className="header-text">
+        <h1 className="name">{content[currentLang].name}</h1>
+        <p className="title">{content[currentLang].title}</p>
+      </div>
       <div className="contact-info">
         <div className="contact-item">
-          <span>📧</span>
+          <Icon name="mail" size={16} />
           <a 
             href="mailto:bestshaw5@gmail.com" 
             className="email-link"
@@ -43,7 +40,7 @@ const Header = ({ currentLang }) => {
           </a>
         </div>
         <div className="contact-item">
-          <span>📱</span>
+          <Icon name="phone" size={16} />
           <a 
             href="tel:+886910353302" 
             className="phone-link"
@@ -52,11 +49,11 @@ const Header = ({ currentLang }) => {
           </a>
         </div>
         <div className="contact-item">
-          <span>📍</span>
+          <Icon name="pin" size={16} />
           <span>{content[currentLang].location}</span>
         </div>
         <div className="contact-item">
-          <span>🔗</span>
+          <Icon name="github" size={16} />
           <a 
             href="https://github.com/stanfc" 
             target="_blank" 
@@ -67,7 +64,7 @@ const Header = ({ currentLang }) => {
           </a>
         </div>
         <div className="contact-item">
-          <span>💼</span>
+          <Icon name="linkedin" size={16} />
           <a 
             href="https://www.linkedin.com/in/shuanshaw-chen" 
             target="_blank" 

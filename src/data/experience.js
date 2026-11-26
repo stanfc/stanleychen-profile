@@ -9,7 +9,7 @@ export const experienceData = {
         "tooltip": "### **我的貢獻：**\n\n- **AI 流程設計**：設計 LLM 決策與推理流程，將 SOP 規則與即時城市狀態轉為可解釋的行動建議\n- **降低延遲**：將彼此獨立的 LLM 決策呼叫平行化，縮短重新規劃（replanning）的等待時間\n- **測試與整合**：負責 AI 流程的測試，並與後端服務整合\n\n### **技術：**\n- Python · React · AWS · Amazon Bedrock · Terraform",
         "links": [
           {
-            "label": "🔗 查看專案",
+            "label": "查看專案",
             "url": "https://github.com/yenyu3/ai-city-commander"
           }
         ]
@@ -21,7 +21,7 @@ export const experienceData = {
         "tooltip": "### **我的貢獻：**\n\n- **AI 流程設計與測試**：設計並測試多模態內容分析流程\n- **AWS Bedrock 整合**：以 Go 開發 analysis service，串接 Bedrock 進行多模態風險推理\n- **後端 / 無伺服器整合**：在 user-event 與 families-scan-event 兩個 Lambda 服務實作 S3 presigned URL 回傳，並以 Terraform 調整 Lambda 相關設定\n\n### **技術：**\n- Go · React Native · AWS Lambda · AWS Bedrock · Terraform",
         "links": [
           {
-            "label": "🔗 查看專案",
+            "label": "查看專案",
             "url": "https://github.com/yenyu3/guardcircle-app"
           }
         ]
@@ -33,11 +33,11 @@ export const experienceData = {
         "tooltip": "### **個人獨立開發：**\n\n- **全端架構**：Vue 3 + TypeScript 前端、Express 後端\n- **遊戲機制**：代幣、時間線排序、挑戰與平手延長賽等有狀態的遊戲邏輯\n- **房號續玩**：遊戲狀態保存於伺服器，可透過房號恢復進行中的遊戲\n- **歌曲庫**：以爬蟲工具蒐集並驗證 3,645 首華語歌曲\n- **CI/CD**：多階段 Docker 建置，push 後由 GitHub Actions 自動部署到 Fly.io",
         "links": [
           {
-            "label": "🔗 查看專案",
+            "label": "查看專案",
             "url": "https://github.com/stanfc/listen-up"
           },
           {
-            "label": "🎮 玩遊戲",
+            "label": "玩遊戲",
             "url": "https://listen-up-purple-pond-1943.fly.dev/"
           }
         ]
@@ -49,7 +49,7 @@ export const experienceData = {
         "tooltip": "### **我的貢獻：**\n\n- **run_inference_progress.py**：實作具 tqdm 進度條、可中斷續跑的推論腳本\n- **run_eval_progress.py**：實作可即時顯示 Safety / Relevance / Acc 的評估腳本，支援續跑與加權分數計算\n\n### **我學到的事：**\n- **實驗工程**：如何設計可中斷、可恢復的大規模 LLM 評估流程\n- **指標設計**：cost-weighted accuracy 的計算方式與意義",
         "links": [
           {
-            "label": "🔗 查看專案",
+            "label": "查看專案",
             "url": "https://github.com/joshuachen0213/ADL-Final"
           }
         ]
@@ -61,7 +61,7 @@ export const experienceData = {
         "tooltip": "### **專案特色：**\n\n- **L-System 圖形生成**：實作 L-System 圖形生成演算法\n- **PBRT-v4 擴充**：讓使用者能以 L-System 語法在 pbrt-v4 中產生複雜形體",
         "links": [
           {
-            "label": "🔗 查看專案",
+            "label": "查看專案",
             "url": "https://github.com/stanfc/pbrt-plus-v4/tree/l-system"
           }
         ]
@@ -73,7 +73,7 @@ export const experienceData = {
         "tooltip": "### **專案特色：**\n\n- **RAG**：以兩份 LaTeX 使用手冊作為知識來源，檢索正確資訊回答問題\n- **LLM 串接**：設計提示詞，確保回答正確\n- **工具串接**：讓 Agent 能將產生的語法寫入 .tex 檔",
         "links": [
           {
-            "label": "🔗 查看專案",
+            "label": "查看專案",
             "url": "https://github.com/stanfc/agent-project"
           }
         ]
@@ -85,7 +85,7 @@ export const experienceData = {
         "tooltip": "### **專案特色：**\n\n- **自主搜尋**：Agent 可自行規劃並執行網路搜尋\n- **精準檢索**：以即時搜尋結果回答，避免模型知識過時造成的錯誤",
         "links": [
           {
-            "label": "🔗 查看專案",
+            "label": "查看專案",
             "url": "https://github.com/stanfc/agent-project"
           }
         ]
@@ -97,7 +97,7 @@ export const experienceData = {
         "tooltip": "### **我在團隊中的角色：**\n- **品質保證**：修正遊戲中品質不足的部分\n- **VFX**：製作遊戲特效、聲光效果與劇情動畫\n\n### **我學到的事：**\n\n- **團隊合作**：在小型團隊中分工與遵循開發流程\n- **Git 協作**：使用 Git 與 GitHub 進行團隊版本控制",
         "links": [
           {
-            "label": "🎮 玩遊戲",
+            "label": "玩遊戲",
             "url": "https://fhvirus.itch.io/caged?fbclid=IwZXh0bgNhZW0CMTAAAR3sYiRt9_hX8UyU68FCerY5O92KcjUp45jFvAippdTQ-LYH3yQsvf7chzQ_aem__vxlOau9PK69ds_E1oiPTQ"
           }
         ]
@@ -116,7 +116,7 @@ export const experienceData = {
         "tooltip": "### **專案特色：**\n\n- **自行訓練**：可使用自訂資料集執行腳本訓練模型，支援不同語言\n- **簡單易用**：輸入 YouTube 網址即可產生正負面文字雲",
         "links": [
           {
-            "label": "🔗 查看專案",
+            "label": "查看專案",
             "url": "https://github.com/stanfc/Youtube-Comment-Emotion-Prediction-Tool"
           }
         ]
@@ -128,15 +128,15 @@ export const experienceData = {
         "tooltip": "### **我在團隊中的貢獻：**\n\n- **HDR**：實作影像對齊與 Mitsunaga and Nayar 演算法\n- **影像拼接**：實作圓柱投影、特徵配對與影像融合\n- **Blender**：3D 動畫製作\n\n### **我學到的事：**\n\n- **Python 效能優化**：以多執行緒與迴圈優化提升大量運算的速度",
         "links": [
           {
-            "label": "🔗 查看專案",
+            "label": "查看專案",
             "url": "https://github.com/leolinpotato/ntu-vfx-2024"
           },
           {
-            "label": "🎥 Blender 特效製作",
+            "label": "Blender 特效製作",
             "url": "https://www.youtube.com/watch?v=e7_iIwEm398"
           },
           {
-            "label": "🎥 期末專案",
+            "label": "期末專案",
             "url": "https://youtu.be/KqNNqOy3fpY?si=4KVSvJS_8_uxlPGE"
           }
         ]
@@ -153,7 +153,7 @@ export const experienceData = {
         "tooltip": "### **My Contributions:**\n\n- **AI pipeline design**: Designed the LLM decision and reasoning pipeline that turns SOP rules and live city state into explainable recommendations\n- **Latency**: Parallelized independent LLM decision calls to reduce replanning latency\n- **Testing & integration**: Tested the AI pipeline and integrated it with the backend services\n\n### **Tech:**\n- Python · React · AWS · Amazon Bedrock · Terraform",
         "links": [
           {
-            "label": "🔗 View Project",
+            "label": "View Project",
             "url": "https://github.com/yenyu3/ai-city-commander"
           }
         ]
@@ -165,7 +165,7 @@ export const experienceData = {
         "tooltip": "### **My Contributions:**\n\n- **AI pipeline design & testing**: Designed and tested the multimodal analysis pipeline\n- **AWS Bedrock integration**: Built the Go analysis service that calls Bedrock for multimodal risk reasoning\n- **Backend / serverless**: Implemented S3 presigned URL responses in the user-event and families-scan-event Lambda services, and adjusted Lambda infrastructure in Terraform\n\n### **Tech:**\n- Go · React Native · AWS Lambda · AWS Bedrock · Terraform",
         "links": [
           {
-            "label": "🔗 View Project",
+            "label": "View Project",
             "url": "https://github.com/yenyu3/guardcircle-app"
           }
         ]
@@ -177,11 +177,11 @@ export const experienceData = {
         "tooltip": "### **Solo Project:**\n\n- **Full stack**: Vue 3 + TypeScript frontend, Express backend\n- **Game mechanics**: Stateful logic for tokens, timeline placement, challenges, and tiebreakers\n- **Room recovery**: Game state is persisted on the server so in-progress games can be resumed by room code\n- **Song library**: Crawler tooling that collects and validates 3,645 Chinese-language songs\n- **CI/CD**: Multi-stage Docker build, deployed to Fly.io by GitHub Actions on every push",
         "links": [
           {
-            "label": "🔗 View Project",
+            "label": "View Project",
             "url": "https://github.com/stanfc/listen-up"
           },
           {
-            "label": "🎮 Play Game",
+            "label": "Play Game",
             "url": "https://listen-up-purple-pond-1943.fly.dev/"
           }
         ]
@@ -193,7 +193,7 @@ export const experienceData = {
         "tooltip": "### **My Contributions:**\n\n- **run_inference_progress.py**: Inference script with a tqdm progress bar and resume-after-interrupt support\n- **run_eval_progress.py**: Evaluation script with live Safety / Relevance / Acc display, resume support, and cost-weighted scoring\n\n### **What I Learned:**\n- **Experiment engineering**: Designing large-scale LLM evaluation pipelines that can be interrupted and resumed\n- **Metric design**: How cost-weighted accuracy is computed and what it captures",
         "links": [
           {
-            "label": "🔗 View Project",
+            "label": "View Project",
             "url": "https://github.com/joshuachen0213/ADL-Final"
           }
         ]
@@ -205,7 +205,7 @@ export const experienceData = {
         "tooltip": "### **Project Features:**\n\n- **L-system generation**: Implemented the L-system geometry generation algorithm\n- **pbrt-v4 extension**: Lets users build complex shapes in pbrt-v4 using L-system syntax",
         "links": [
           {
-            "label": "🔗 View Project",
+            "label": "View Project",
             "url": "https://github.com/stanfc/pbrt-plus-v4/tree/l-system"
           }
         ]
@@ -217,7 +217,7 @@ export const experienceData = {
         "tooltip": "### **Project Features:**\n\n- **RAG**: Retrieves answers from two LaTeX user manuals\n- **LLM integration**: Prompt design for accurate answers\n- **Tool use**: The agent writes generated LaTeX into .tex files",
         "links": [
           {
-            "label": "🔗 View Project",
+            "label": "View Project",
             "url": "https://github.com/stanfc/agent-project"
           }
         ]
@@ -229,7 +229,7 @@ export const experienceData = {
         "tooltip": "### **Project Features:**\n\n- **Autonomous search**: The agent plans and runs its own web searches\n- **Up-to-date answers**: Grounds responses in live search results instead of the model's outdated knowledge",
         "links": [
           {
-            "label": "🔗 View Project",
+            "label": "View Project",
             "url": "https://github.com/stanfc/agent-project"
           }
         ]
@@ -241,7 +241,7 @@ export const experienceData = {
         "tooltip": "### **My Role:**\n- **Quality assurance**: Fixed areas where the game's polish fell short\n- **VFX**: Built in-game effects, audio-visual feedback, and story animations\n\n### **What I Learned:**\n\n- **Teamwork**: Dividing work and following a development process in a small team\n- **Git**: Version control with Git and GitHub in a team setting",
         "links": [
           {
-            "label": "🎮 Play Game",
+            "label": "Play Game",
             "url": "https://fhvirus.itch.io/caged?fbclid=IwZXh0bgNhZW0CMTAAAR3sYiRt9_hX8UyU68FCerY5O92KcjUp45jFvAippdTQ-LYH3yQsvf7chzQ_aem__vxlOau9PK69ds_E1oiPTQ"
           }
         ]
@@ -260,7 +260,7 @@ export const experienceData = {
         "tooltip": "### **Project Features:**\n\n- **Custom training**: Train the model on your own dataset with the included scripts (works for different languages)\n- **Easy to use**: Paste a YouTube URL to generate positive/negative word clouds",
         "links": [
           {
-            "label": "🔗 View Project",
+            "label": "View Project",
             "url": "https://github.com/stanfc/Youtube-Comment-Emotion-Prediction-Tool"
           }
         ]
@@ -272,15 +272,15 @@ export const experienceData = {
         "tooltip": "### **My Contributions:**\n\n- **HDR**: Implemented image alignment and the Mitsunaga and Nayar method\n- **Image stitching**: Implemented cylindrical projection, feature matching, and blending\n- **Blender**: 3D animation\n\n### **What I Learned:**\n\n- **Python performance**: Speeding up heavy loops with multithreading and loop optimization",
         "links": [
           {
-            "label": "🔗 View Project",
+            "label": "View Project",
             "url": "https://github.com/leolinpotato/ntu-vfx-2024"
           },
           {
-            "label": "🎥 Blender VFX",
+            "label": "Blender VFX",
             "url": "https://www.youtube.com/watch?v=e7_iIwEm398"
           },
           {
-            "label": "🎥 Final Project",
+            "label": "Final Project",
             "url": "https://youtu.be/KqNNqOy3fpY?si=4KVSvJS_8_uxlPGE"
           }
         ]

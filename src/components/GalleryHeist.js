@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import '../styles/game.css';
 import { getItems as getPortfolioItems } from './Portfolio';
+import Icon from './Icon';
 
 const GAME_WIDTH = 1100;
 const GAME_HEIGHT = 700;
@@ -383,7 +384,7 @@ const GalleryHeist = ({ currentLang }) => {
       } else {
         ctx.beginPath();
         ctx.arc(s.x, s.y, 10, 0, Math.PI * 2);
-        ctx.fillStyle = s.collected ? 'rgba(151,163,141,0.35)' : 'rgba(151,163,141,0.9)';
+        ctx.fillStyle = s.collected ? 'rgba(107,95,88,0.3)' : 'rgba(107,95,88,0.9)';
         ctx.fill();
       }
     });
@@ -393,9 +394,9 @@ const GalleryHeist = ({ currentLang }) => {
       // view circle
       ctx.beginPath();
       ctx.arc(g.position.x, g.position.y, GUARD_VIEW_RADIUS, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(200,80,80,0.10)';
+      ctx.fillStyle = 'rgba(165,87,74,0.10)';
       ctx.fill();
-      ctx.strokeStyle = 'rgba(200,80,80,0.25)';
+      ctx.strokeStyle = 'rgba(165,87,74,0.25)';
       ctx.lineWidth = 1.5;
       ctx.stroke();
 
@@ -407,7 +408,7 @@ const GalleryHeist = ({ currentLang }) => {
       } else {
         ctx.beginPath();
         ctx.arc(g.position.x, g.position.y, 14, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(200,80,80,0.9)';
+        ctx.fillStyle = 'rgba(165,87,74,0.9)';
         ctx.fill();
       }
     });
@@ -419,7 +420,7 @@ const GalleryHeist = ({ currentLang }) => {
     } else {
       ctx.beginPath();
       ctx.arc(p.x, p.y, PLAYER_SIZE / 2, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(80,120,220,0.95)';
+      ctx.fillStyle = 'rgba(79,69,64,0.95)';
       ctx.fill();
     }
 
@@ -487,10 +488,10 @@ const GalleryHeist = ({ currentLang }) => {
     ctx.save();
     ctx.globalCompositeOperation = 'source-over';
     ctx.globalAlpha = 1.0;
-    ctx.fillStyle = 'rgba(0,0,0,0.35)';
+    ctx.fillStyle = 'rgba(46,41,37,0.55)';
     ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);
     ctx.fillStyle = '#fff';
-    ctx.font = '20px system-ui, -apple-system, Segoe UI, Roboto';
+    ctx.font = '500 20px "Noto Sans TC", system-ui, sans-serif';
     ctx.textAlign = 'center';
     const centerY = ctx.canvas.height / 2;
     ctx.fillText(text, ctx.canvas.width / 2, centerY);
@@ -530,7 +531,7 @@ const GalleryHeist = ({ currentLang }) => {
   return (
     <div className="card full-width">
       <h2>
-        <div className="section-icon">🎓</div>
+        <div className="section-icon"><Icon name="gamepad" size={18} /></div>
         <span>{currentLang === 'zh' ? '畢業大逃殺' : 'Graduation Battle Royale'}</span>
       </h2>
       <div className="heist-wrap">

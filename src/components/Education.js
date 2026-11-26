@@ -1,5 +1,6 @@
 import React from 'react';
 import { getEducationData } from '../data/education';
+import Icon from './Icon';
 
 const Education = ({ currentLang }) => {
   const data = getEducationData();
@@ -8,7 +9,7 @@ const Education = ({ currentLang }) => {
   return (
     <div className="card">
       <h2>
-        <div className="section-icon">🎓</div>
+        <div className="section-icon"><Icon name="graduation" size={18} /></div>
         <span>{content.title}</span>
       </h2>
       {content.items.map((item, idx) => (

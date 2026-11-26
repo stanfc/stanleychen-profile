@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import Papa from 'papaparse';
 import '../styles/transcript.css';
 import { getTranscriptData } from '../data/transcript';
+import Icon from './Icon';
 
 const Transcript = ({ currentLang }) => {
   const [data, setData] = useState([]);
@@ -70,8 +71,12 @@ const Transcript = ({ currentLang }) => {
   };
 
   return (
-    <div className="transcript-container">
-      <h2>{currentLang === 'zh' ? '成績單' : 'Transcript'}</h2>
+    <div className="card full-width transcript-container">
+      <h2>
+        <div className="section-icon"><Icon name="file" size={18} /></div>
+        <span>{currentLang === 'zh' ? '成績單' : 'Transcript'}</span>
+      </h2>
+      <div className="transcript-scroll">
       <table className="transcript-table">
         <thead>
           <tr>
@@ -90,6 +95,7 @@ const Transcript = ({ currentLang }) => {
           ))}
         </tbody>
       </table>
+      </div>
       <div className="download-section">
         <button
           type="button"
@@ -97,7 +103,7 @@ const Transcript = ({ currentLang }) => {
           onClick={handleDownload}
         >
           <span className="download-icon" aria-hidden>
-            {isSuccess ? '✅' : isDownloading ? '⏳' : '📥'}
+            <Icon name={isSuccess ? 'check' : isDownloading ? 'loader' : 'download'} size={18} />
           </span>
           <span className="download-text">
             {isSuccess

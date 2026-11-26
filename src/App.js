@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import './styles/index.css';
 import LanguageToggle from './components/LanguageToggle';
-import StarsBackground from './components/StarsBackground';
 import Header from './components/Header';
 import Pet from './components/Pet';
 import Profile from './components/Profile';
@@ -39,7 +38,6 @@ function App() {
   return (
     <Router basename="/stanleychen-profile">
       <div className="App">
-        <StarsBackground />
         <Pet currentLang={currentLang} />
         <LanguageToggle 
           currentLang={currentLang} 
@@ -47,7 +45,7 @@ function App() {
         />
         
         <HamburgerButton isOpen={drawerOpen} onClick={toggleDrawer} /> {/* Hamburger button */}
-        <Drawer isOpen={drawerOpen} onClose={toggleDrawer} currentLang={currentLang} /> {/* Drawer component */}
+        <Drawer isOpen={drawerOpen} onClose={toggleDrawer} currentLang={currentLang} onLanguageChange={handleLanguageChange} /> {/* Drawer component */}
 
         <div className="container">
           <Header currentLang={currentLang} />

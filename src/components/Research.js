@@ -1,6 +1,9 @@
 import React from 'react';
 import { getResearchData } from '../data/research';
 import ExpandableDetails from './ExpandableDetails';
+import Icon from './Icon';
+import LinkButton from './LinkButton';
+import OrgLogo from './OrgLogo';
 
 const Research = ({ currentLang }) => {
   const data = getResearchData();
@@ -11,7 +14,7 @@ const Research = ({ currentLang }) => {
   return (
     <div className="card">
       <h2>
-        <div className="section-icon">🔬</div>
+        <div className="section-icon"><Icon name="flask" size={18} /></div>
         <span>{content.title}</span>
       </h2>
 
@@ -44,7 +47,7 @@ const Research = ({ currentLang }) => {
           {items.map((item, idx) => (
             <div key={idx} className="timeline-item">
               <div className="timeline-date">{item.date}</div>
-              <div className="timeline-title">{item.title}</div>
+              <div className="timeline-title"><OrgLogo name={item.title} />{item.title}</div>
               {item.role && <div className="timeline-company">{item.role}</div>}
               <div className="timeline-description">
                 <div dangerouslySetInnerHTML={{ __html: item.description }} />
@@ -52,9 +55,7 @@ const Research = ({ currentLang }) => {
                 {item.links && item.links.length > 0 && (
                   <div className="project-link">
                     {item.links.map((link, li) => (
-                      <a key={li} href={link.url} target="_blank" rel="noopener noreferrer" className="link-button">
-                        {link.label}
-                      </a>
+                      <LinkButton key={li} href={link.url}>{link.label}</LinkButton>
                     ))}
                   </div>
                 )}

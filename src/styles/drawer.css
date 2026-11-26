@@ -5,7 +5,7 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.5);
+    background: rgba(46, 41, 37, 0.35);
     z-index: 998;
     opacity: 0;
     visibility: hidden;
@@ -23,9 +23,10 @@
     left: -350px;
     width: 350px;
     height: 100vh;
-    background: var(--bg-secondary); /* Using variable */
-    backdrop-filter: blur(20px);
-    box-shadow: 4px 0 20px var(--shadow-medium); /* Using variable */
+    background-color: var(--sheet);
+    background-image: var(--sheet-grain);
+    background-size: 240px 240px;
+    box-shadow: 4px 0 24px var(--shadow-medium);
     z-index: 999;
     transition: left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     border-right: 1px solid var(--border-overlay); /* Using variable */
@@ -36,21 +37,24 @@
 }
 
 .drawer-header {
-    padding: 2rem 1.5rem;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
-    background: var(--primary-gradient); /* Using variable */
-    color: var(--white); /* Using variable */
+    margin: 0 1.5rem;
+    padding: 2.5rem 0.5rem 1.25rem;
+    border-bottom: 1px solid var(--rule-strong);
+    color: var(--ink);
 }
 
 .drawer-title {
-    font-size: 1.3rem;
-    font-weight: 600;
-    margin-bottom: 0.5rem;
+    font-family: var(--font-serif);
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
 }
 
 .drawer-subtitle {
-    font-size: 0.9rem;
-    opacity: 0.9;
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
 }
 
 .drawer-nav {
@@ -59,48 +63,36 @@
 
 .drawer-nav-item {
     list-style: none;
-    margin: 0.5rem 1rem;
+    margin: 0.25rem 1rem;
 }
 
 .drawer-nav-link {
     display: flex;
     align-items: center;
-    padding: 1rem 1.5rem;
-    color: var(--text-light); /* Using variable */
+    gap: 0.85rem;
+    padding: 0.8rem 1rem;
+    color: var(--ink-soft);
     text-decoration: none;
-    border-radius: 12px;
-    transition: all 0.3s ease;
-    position: relative;
-    overflow: hidden;
+    border-radius: var(--radius-sm);
+    border-left: 2px solid transparent;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
-.drawer-nav-link::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, var(--hover-bg-strong), transparent);
-    transition: left 0.6s ease;
+.drawer-nav-link:hover {
+    background: var(--accent-wash);
+    color: var(--ink);
 }
 
-.drawer-nav-link:hover::before {
-    left: 100%;
-}
-
-.drawer-nav-link:hover,
 .drawer-nav-link.active {
-    background: var(--hover-bg);
-    color: var(--primary-color);
-    transform: translateX(8px);
+    background: var(--accent-wash);
+    color: var(--accent-strong);
+    border-left-color: var(--accent);
+    font-weight: 500;
 }
 
 .drawer-nav-icon {
-    font-size: 1.2rem;
-    margin-right: 1rem;
-    width: 24px;
-    text-align: center;
+    color: var(--accent);
+    flex-shrink: 0;
 }
 
 /* removed duplicate close button */
@@ -110,15 +102,14 @@
     position: fixed;
     top: 2rem;
     left: 2rem;
-    width: 50px;
-    height: 50px;
-    background: var(--bg-secondary); /* Using variable */
-    backdrop-filter: blur(10px);
-    border: none;
-    border-radius: 12px;
+    width: 46px;
+    height: 46px;
+    background: var(--sheet);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-sheet);
     cursor: pointer;
     z-index: 1000;
-    box-shadow: 0 4px 15px var(--shadow-light); /* Using variable */
+    box-shadow: var(--shadow-sheet);
     transform: translateX(0) rotate(0turn);
     transition: transform 1.1s ease-in-out, background 0.2s ease, box-shadow 0.2s ease;
 }
@@ -149,7 +140,7 @@
 .hamburger-line {
     width: 20px;
     height: 2px;
-    background: var(--text-light); /* Using variable */
+    background: var(--ink-soft);
     margin: 4px auto;
     transition: all 0.3s ease;
     border-radius: 2px;

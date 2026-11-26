@@ -29,7 +29,7 @@ export const researchData = {
         "tooltip": "### **研究方法：**\n\n- **初始化影響分析**：比較以不同數量照片產生的初始點雲，在相同訓練資料下對最終 splatting 品質的影響\n- **修正錯位的 Gaussian**：以 Diffusion Model 的深度估計為參考，透過渲染找出位置錯誤的 Gaussian 並移回正確位置\n- **訓練流程設計**：在訓練迭代之間插入修正步驟，減少噪點與漂浮物",
         "links": [
           {
-            "label": "📃 查看報告",
+            "label": "查看報告",
             "url": "https://drive.google.com/file/d/15socf0mkWe1OrEC5ysWpTwXxJ1jAjuEh/view?usp=sharing"
           }
         ]
@@ -66,7 +66,7 @@ export const researchData = {
         "tooltip": "### **Approach:**\n\n- **Initialization study**: Compared how initial point clouds built from different numbers of photos affect final splatting quality when trained on the same images\n- **Correcting misplaced Gaussians**: Used diffusion-based depth estimation as a reference to locate misplaced Gaussians through rendering and move them to consistent positions\n- **Training pipeline**: Inserted correction steps between training iterations to reduce noise and floaters",
         "links": [
           {
-            "label": "📃 View Report",
+            "label": "View Report",
             "url": "https://drive.google.com/file/d/15socf0mkWe1OrEC5ysWpTwXxJ1jAjuEh/view?usp=sharing"
           }
         ]

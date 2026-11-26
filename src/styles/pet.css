@@ -31,14 +31,16 @@
 }
 
 .yarn-icon {
-  font-size: 60px;
-  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+  width: 52px;
+  height: 52px;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 4px 8px rgba(60, 45, 30, 0.25));
   animation: yarnBounce 2s ease-in-out infinite;
 }
 
 .yarn-label {
   font-size: 12px;
-  color: #666;
+  color: var(--ink-soft);
   margin-top: 5px;
   font-weight: 500;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
@@ -46,7 +48,7 @@
 
 .yarn-status {
   font-size: 10px;
-  color: #888;
+  color: var(--ink-muted);
   margin-top: 3px;
   font-weight: 400;
   text-align: center;
@@ -68,15 +70,15 @@
   }
   25% {
     transform: translateY(-3px) rotate(5deg);
-    filter: drop-shadow(0 6px 12px rgba(255, 105, 180, 0.4));
+    filter: drop-shadow(0 6px 12px rgba(107, 95, 88, 0.25));
   }
   50% {
     transform: translateY(-5px) rotate(0deg);
-    filter: drop-shadow(0 8px 16px rgba(255, 105, 180, 0.6));
+    filter: drop-shadow(0 8px 16px rgba(107, 95, 88, 0.35));
   }
   75% {
     transform: translateY(-3px) rotate(-5deg);
-    filter: drop-shadow(0 6px 12px rgba(255, 105, 180, 0.4));
+    filter: drop-shadow(0 6px 12px rgba(107, 95, 88, 0.25));
   }
 }
 
@@ -114,7 +116,7 @@
   height: 12px;
   background: var(--primary-gradient);
   border-radius: 50%;
-  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+  box-shadow: 0 4px 12px var(--shadow-primary);
   animation: pulse 2s ease-in-out infinite;
 }
 
@@ -157,7 +159,8 @@
   }
   
   .yarn-icon {
-    font-size: 35px;
+    width: 40px;
+    height: 40px;
   }
   
   .yarn-label {

@@ -1,7 +1,9 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
+import Icon from './Icon';
+import LanguageToggle from './LanguageToggle';
 
-const Drawer = ({ isOpen, onClose, currentLang }) => {
+const Drawer = ({ isOpen, onClose, currentLang, onLanguageChange }) => {
   const content = {
     zh: {
       title: "陳璿修",
@@ -9,7 +11,7 @@ const Drawer = ({ isOpen, onClose, currentLang }) => {
       about: "關於我",
       transcript: "成績單",
       portfolio: "作品集",
-      contact: "聯絡方式",
+      heist: "畢業大逃殺",
     },
     en: {
       title: "Shuan-Shaw Chen",
@@ -17,46 +19,50 @@ const Drawer = ({ isOpen, onClose, currentLang }) => {
       about: "About Me",
       transcript: "Transcript",
       portfolio: "Portfolio",
-      contact: "Contact",
+      heist: "Graduation Battle Royale",
     },
   };
+  const t = content[currentLang];
+
+  const links = [
+    { to: '/', icon: 'user', label: t.about, end: true },
+    { to: '/transcript', icon: 'file', label: t.transcript },
+    { to: '/portfolio', icon: 'grid', label: t.portfolio },
+    { to: '/heist', icon: 'gamepad', label: t.heist },
+  ];
 
   return (
     <>
       <div className={`drawer-overlay ${isOpen ? 'active' : ''}`} onClick={onClose}></div>
       <nav className={`drawer ${isOpen ? 'active' : ''}`} id="drawer">
         <div className="drawer-header">
-          <div className="drawer-title">{content[currentLang].title}</div>
-          <div className="drawer-subtitle">{content[currentLang].subtitle}</div>
+          <div className="drawer-title">{t.title}</div>
+          <div className="drawer-subtitle">{t.subtitle}</div>
         </div>
-        
+
         <ul className="drawer-nav">
-          <li className="drawer-nav-item">
-            <NavLink to="/" className={({ isActive }) => "drawer-nav-link" + (isActive ? " active" : "")} onClick={onClose} end>
-              <span className="drawer-nav-icon"></span>
-              {content[currentLang].about}
-            </NavLink>
-          </li>
-          <li className="drawer-nav-item">
-            <NavLink to="/transcript" className={({ isActive }) => "drawer-nav-link" + (isActive ? " active" : "")} onClick={onClose}>
-              <span className="drawer-nav-icon"></span>
-              {content[currentLang].transcript}
-            </NavLink>
-          </li>
-          <li className="drawer-nav-item">
-            <NavLink to="/portfolio" className={({ isActive }) => "drawer-nav-link" + (isActive ? " active" : "")} onClick={onClose}>
-              <span className="drawer-nav-icon"></span>
-              {currentLang === 'zh' ? '作品集' : 'Portfolio'}
-            </NavLink>
-          </li>
-          <li className="drawer-nav-item">
-            <NavLink to="/heist" className={({ isActive }) => "drawer-nav-link" + (isActive ? " active" : "")} onClick={onClose}>
-              <span className="drawer-nav-icon"></span>
-              {currentLang === 'zh' ? '畢業大逃殺' : 'Graduation Battle Royale'}
-            </NavLink>
-          </li>
-          {/* Add more navigation items as needed */}
+          {links.map((l) => (
+            <li key={l.to} className="drawer-nav-item">
+              <NavLink
+                to={l.to}
+                end={l.end}
+                className={({ isActive }) => "drawer-nav-link" + (isActive ? " active" : "")}
+                onClick={onClose}
+              >
+                <Icon name={l.icon} size={18} className="drawer-nav-icon" />
+                {l.label}
+              </NavLink>
+            </li>
+          ))}
         </ul>
+
+        {onLanguageChange && (
+          <LanguageToggle
+            className="in-drawer"
+            currentLang={currentLang}
+            onLanguageChange={onLanguageChange}
+          />
+        )}
       </nav>
     </>
   );

@@ -1,57 +1,91 @@
+/* 時間軸：細線 + 空心節點，像文件的條列 */
 .timeline-item {
-  margin-bottom: 25px;
-  padding-left: 20px;
-  border-left: 3px solid var(--primary-color);
+  margin-bottom: 28px;
+  padding-left: 22px;
+  border-left: 1px solid var(--accent-soft);
   position: relative;
+}
+
+.timeline-item:last-child {
+  margin-bottom: 0;
 }
 
 .timeline-item::before {
   content: "";
   position: absolute;
-  left: -8px;
-  top: 5px;
-  width: 12px;
-  height: 12px;
-  background: var(--primary-color);
+  left: -5px;
+  top: 7px;
+  width: 9px;
+  height: 9px;
+  background: var(--sheet);
+  border: 2px solid var(--accent);
   border-radius: 50%;
-  box-shadow: 0 0 0 4px var(--shadow-primary);
 }
 
 .timeline-date {
-  background: var(--primary-gradient);
-  color: var(--white);
-  padding: 5px 15px;
-  border-radius: 20px;
-  font-size: 0.9em;
   display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  background: var(--accent-wash);
+  padding: 2px 10px;
+  border-radius: var(--radius-sm);
   margin-bottom: 8px;
+  font-variant-numeric: tabular-nums;
 }
 
 .timeline-title {
-  font-weight: 1000;
-  font-size: 1.5em;
-  color: var(--text-primary);
-  margin-bottom: 5px;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.2rem;
+  line-height: 1.45;
+  color: var(--ink);
+  margin-bottom: 4px;
 }
 
 .timeline-company {
-  color: var(--primary-color);
-  font-weight: 600;
+  color: var(--accent);
+  font-weight: 500;
   margin-bottom: 8px;
-  font-size: 1.3em;
+  font-size: 1rem;
 }
 
 .timeline-description {
-  color: var(--text-secondary);
-  line-height: 1.6;
+  color: var(--ink-soft);
+  line-height: 1.75;
 }
 
-/* 經驗區塊靈活佈局 */
+.timeline-description strong,
+.timeline-description b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.timeline-description a,
+.about-text a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: var(--accent-soft);
+  text-underline-offset: 3px;
+}
+
+.timeline-description a:hover,
+.about-text a:hover {
+  color: var(--accent-strong);
+  text-decoration-color: var(--accent);
+}
+
+.timeline-description a.link-button {
+  text-decoration: none;
+}
+
+/* 經驗區塊兩欄 */
 .experience-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 60px;
-  padding: 0 20px;
+  gap: 32px 48px;
+  padding: 0 4px;
 }
 
 .experience-grid .timeline-item {
@@ -61,227 +95,152 @@
   overflow-wrap: break-word;
 }
 
-/* Tooltip 樣式 */
-.tooltip-container {
-  position: relative;
-  cursor: pointer;
-}
-
-.tooltip {
-  position: absolute;
-  bottom: 125%;
-  left: 0;
-  right: 0;
-  transform: translateX(-50%);
-  background: var(--bg-secondary);
-  color: var(--text-primary);
-  padding: 16px 20px;
-  border-radius: 10px;
-  font-size: 1em;
-  line-height: 1.5;
-  white-space: nowrap;
-  max-width: 600px;
-  white-space: normal;
-  margin-left: 50px;
-  box-shadow: 0 8px 25px var(--shadow-primary);
-  border: 1px solid var(--border-overlay);
-  backdrop-filter: blur(10px);
-  opacity: 0;
-  visibility: hidden;
-  transition: all 0.3s ease;
-  z-index: 1000;
-}
-
-.tooltip::after {
-  content: "";
-  position: absolute;
-  top: 100%;
-  left: 50%;
-  transform: translateX(-50%);
-  border: 8px solid transparent;
-  border-top-color: var(--bg-secondary);
-}
-
-.tooltip-container:hover .tooltip {
-  opacity: 1;
-  visibility: visible;
-  transform: translateX(-50%) translateY(-5px);
-}
-
-/* 響應式設計 */
 @media (max-width: 768px) {
   .experience-grid {
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: 24px;
     padding: 0;
   }
-  
+
   .experience-grid .timeline-item {
-    margin-bottom: 25px;
     grid-row: auto !important;
     grid-column: auto !important;
   }
-  
-  .tooltip {
-    max-width: 250px;
-    font-size: 0.85em;
-  }
 }
 
-/* Markdown 樣式 */
-.tooltip h1,
-.tooltip h2,
-.tooltip h3,
-.tooltip h4,
-.tooltip h5,
-.tooltip h6 {
-  margin: 0 0 8px 0;
-  color: var(--primary-color);
-  font-weight: bold;
-}
-
-.tooltip p {
-  margin: 0 0 8px 0;
-}
-
-.tooltip ul {
-  margin: 8px 0;
-  padding-left: 20px;
-}
-
-.tooltip li {
-  margin: 4px 0;
-}
-
-.tooltip strong {
-  color: var(--primary-color);
-  font-weight: bold;
-}
-
-/* 專案連結按鈕樣式 */
+/* 連結按鈕（文字型） */
 .project-link {
-  margin-top: 12px;
-  text-align: left;
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
 }
 
 .link-button {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 8px;
+  padding: 4px 10px;
   background: transparent;
-  color: var(--primary-color);
+  color: var(--accent);
   text-decoration: none;
-  border-radius: 6px;
-  font-size: 0.9em;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
   font-weight: 500;
-  transition: all 0.3s ease;
-  border: none;
+  line-height: 1.5;
   cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .link-button:hover {
-  background: rgba(102, 126, 234, 0.1);
-  color: var(--primary-color);
+  background: var(--accent-wash);
+  border-color: var(--accent-soft);
+  color: var(--accent-strong);
 }
 
 .link-button:active {
-  background: rgba(102, 126, 234, 0.2);
+  background: var(--accent-wash-strong);
 }
 
-/* 響應式設計 */
-@media (max-width: 768px) {
-  .link-button {
-    padding: 6px 12px;
-    font-size: 0.8em;
-  }
-} 
 /* Research & Publications */
 .research-subtitle {
-  font-size: 1.05em;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
   font-weight: 700;
-  color: var(--text-secondary);
+  color: var(--ink-muted);
   text-transform: uppercase;
-  letter-spacing: 0.04em;
-  margin: 0 0 12px 0;
+  letter-spacing: 0.14em;
+  margin: 0 0 14px 0;
 }
 
 .research-subtitle:not(:first-of-type) {
-  margin-top: 8px;
+  margin-top: 28px;
 }
 
 .publication-title {
-  font-weight: 800;
-  font-size: 1.2em;
-  line-height: 1.4;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.1rem;
+  line-height: 1.5;
   margin-bottom: 6px;
 }
 
 .publication-title a {
-  color: var(--text-primary);
-  text-decoration: none;
-  border-bottom: 1px solid var(--primary-color);
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--accent-soft);
+  text-underline-offset: 4px;
   transition: color 0.2s ease;
 }
 
 .publication-title a:hover {
-  color: var(--primary-color);
+  color: var(--accent);
 }
 
 .publication-authors {
-  color: var(--text-secondary);
-  line-height: 1.5;
+  color: var(--ink-soft);
+  line-height: 1.6;
+  font-size: 0.95rem;
 }
 
 .publication-authors strong {
-  color: var(--text-primary);
+  color: var(--ink);
 }
 
 .publication-note {
   margin-top: 4px;
-  font-size: 0.85em;
-  color: var(--text-secondary);
-  opacity: 0.85;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  font-style: italic;
 }
 
-/* Inline links inside About Me */
-.about-text a {
-  color: var(--primary-color);
-  text-decoration: none;
-}
-
-.about-text a:hover {
-  text-decoration: underline;
-}
-
-/* Expandable technical details (touch-friendly alternative to hover tooltips) */
+/* 可展開的細節（取代 hover tooltip，觸控可用） */
 .expand-details {
   margin-top: 10px;
 }
 
 .expand-details > summary {
-  cursor: pointer;
   list-style: none;
   user-select: none;
+  width: fit-content;
 }
 
 .expand-details > summary::-webkit-details-marker {
   display: none;
 }
 
-.expand-details-body {
-  margin-top: 8px;
-  padding: 14px 18px;
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-overlay);
-  border-radius: 10px;
-  line-height: 1.5;
+.expand-chevron {
+  transition: transform 0.2s ease;
 }
 
-.expand-details-body h3 {
+.expand-details[open] .expand-chevron {
+  transform: rotate(90deg);
+}
+
+.expand-details-body {
+  margin-top: 10px;
+  padding: 14px 18px;
+  background: var(--sheet-tint);
+  border-left: 2px solid var(--accent-soft);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  line-height: 1.7;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+.expand-details-body h1,
+.expand-details-body h2,
+.expand-details-body h3,
+.expand-details-body h4 {
   margin: 0 0 8px 0;
-  color: var(--primary-color);
-  font-size: 1em;
+  color: var(--ink);
+  font-size: 1rem;
+}
+
+.expand-details-body p {
+  margin: 0 0 8px 0;
 }
 
 .expand-details-body ul {
@@ -294,5 +253,23 @@
 }
 
 .expand-details-body strong {
-  color: var(--primary-color);
+  color: var(--ink);
+}
+
+/* 公司 logo：小尺寸、原色，放在公司名稱前 */
+.company-logo {
+  height: 1.4em;
+  width: auto;
+  margin-right: 8px;
+  vertical-align: -0.35em;
+}
+
+/* 實驗室印章：黑白方印，在標題旁稍大一點 */
+.timeline-title .company-logo {
+  height: 1.25em;
+  vertical-align: -0.25em;
+}
+
+.org-logo--stamp {
+  border-radius: 3px;
 }

@@ -1,5 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import { getPortfolioItems } from '../data/portfolio';
+import Icon from './Icon';
+import LinkButton from './LinkButton';
+import '../styles/portfolio.css';
 
 export const getItems = (lang) => {
   const raw = getPortfolioItems();
@@ -56,101 +59,98 @@ const Portfolio = ({ currentLang }) => {
   const toggleTag = (t) =>
     setActiveTags((tags) => (tags.includes(t) ? tags.filter((x) => x !== t) : [...tags, t]));
 
+  const t = (zh, en) => (currentLang === 'zh' ? zh : en);
+
   return (
-    <div className="card full-width">
+    <div className="card full-width portfolio">
       <h2>
-        <div className="section-icon">💼</div>
-        <span>{currentLang === 'zh' ? '作品集' : 'Portfolio'}</span>
+        <div className="section-icon"><Icon name="grid" size={18} /></div>
+        <span>{t('作品集', 'Portfolio')}</span>
       </h2>
 
-      <div className="portfolio-controls" style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', alignItems: 'center' }}>
+      <label className="portfolio-search">
+        <Icon name="search" size={16} />
         <input
-          className="input"
-          style={{ padding: '0.6rem 0.8rem', borderRadius: 8, border: '1px solid var(--border-overlay)', background: 'var(--bg-secondary)', color: 'var(--text-primary)' }}
+          type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder={currentLang === 'zh' ? '搜尋標題、描述、標籤…' : 'Search title, description, tags…'}
+          placeholder={t('搜尋標題、描述、標籤…', 'Search title, description, tags…')}
         />
-        <div style={{ display: 'none' }} />
-      </div>
+      </label>
 
       {allTags.length > 0 && (
-        <div style={{ marginTop: '0.75rem', display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
-          {allTags.map((t) => (
+        <div className="portfolio-tags">
+          {allTags.map((tag) => (
             <button
-              key={t}
-              onClick={() => toggleTag(t)}
-              className={activeTags.includes(t) ? 'link-button' : 'tag-button'}
-              style={{ padding: '0.35rem 0.6rem', borderRadius: 999, border: '1px solid var(--border-overlay)', background: activeTags.includes(t) ? 'var(--hover-bg)' : 'transparent', color: 'var(--text-primary)' }}
+              type="button"
+              key={tag}
+              onClick={() => toggleTag(tag)}
+              className={`tag-chip${activeTags.includes(tag) ? ' active' : ''}`}
+              aria-pressed={activeTags.includes(tag)}
             >
-              #{t}
+              #{tag}
             </button>
           ))}
           {activeTags.length > 0 && (
-            <button onClick={() => setActiveTags([])} className="link-button" style={{ padding: '0.35rem 0.6rem', borderRadius: 999 }}>
-              {currentLang === 'zh' ? '清除標籤' : 'Clear tags'}
+            <button type="button" onClick={() => setActiveTags([])} className="tag-clear">
+              {t('清除標籤', 'Clear tags')}
             </button>
           )}
         </div>
       )}
 
-      <div className="portfolio-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '1rem', marginTop: '1rem' }}>
+      <div className="portfolio-grid">
         {filtered.map((item) => (
-          <div key={item.id} className="card" style={{ padding: 0, overflow: 'hidden', height: '100%' }}>
-            <div className="relative" style={{ position: 'relative', width: '100%', aspectRatio: '16/9', background: 'var(--bg-secondary)' }}>
-              {item.thumbnail ? (
+          <article key={item.id} className="portfolio-card">
+            <div className="portfolio-thumb">
+              {item.thumbnail && (
                 <img
                   src={item.thumbnail}
                   alt={item.title}
-                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                   loading="lazy"
                   onError={(e) => { e.currentTarget.style.display = 'none'; }}
                 />
-              ) : (
-                <div style={{ width: '100%', height: '100%', background: 'var(--bg-overlay)' }} />
               )}
-              <div style={{ position: 'absolute', left: 12, top: 12, display: 'flex', gap: 8 }}>
-                <span className="badge" style={{ padding: '0.25rem 0.5rem', borderRadius: 999, background: 'var(--bg-secondary)' }}>{item.type}</span>
-              </div>
+              {item.type && <span className="portfolio-type">{item.type}</span>}
             </div>
-            <div style={{ padding: '0.9rem 1rem', display: 'flex', flexDirection: 'column', height: 'calc(100% - (100% / (16/9)))' }}>
-              <div className="card-title" style={{ fontWeight: 600 }}>{item.title}</div>
-              {item.subtitle && <div className="card-subtitle" style={{ opacity: 0.8, fontSize: 14, marginTop: 2 }}>{item.subtitle}</div>}
-              {item.description && <div className="card-desc" style={{ marginTop: 8, color: 'var(--text-secondary)' }}>{item.description}</div>}
+            <div className="portfolio-body">
+              <h3 className="portfolio-title">{item.title}</h3>
+              {item.subtitle && <div className="portfolio-subtitle">{item.subtitle}</div>}
+              {item.description && <p className="portfolio-desc">{item.description}</p>}
               {item.tags && item.tags.length > 0 && (
-                <div style={{ marginTop: 8, display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-                  {item.tags.map((t) => (
-                    <span key={t} className="badge" style={{ padding: '0.2rem 0.5rem', borderRadius: 999, border: '1px solid var(--border-overlay)' }}>#{t}</span>
+                <div className="portfolio-card-tags">
+                  {item.tags.map((tag) => (
+                    <span key={tag}>#{tag}</span>
                   ))}
                 </div>
               )}
-              <div style={{ display: 'flex', gap: 8, marginTop: 'auto', paddingTop: 10, flexWrap: 'wrap' }}>
+              <div className="portfolio-links">
                 {item.links?.demo && (
-                  <a className="link-button" href={item.links.demo} target="_blank" rel="noreferrer">{currentLang === 'zh' ? '線上預覽' : 'Live'}</a>
+                  <LinkButton href={item.links.demo}>{t('線上預覽', 'Live')}</LinkButton>
                 )}
                 {item.links?.github && (
-                  <a className="link-button" href={item.links.github} target="_blank" rel="noreferrer">GitHub</a>
+                  <LinkButton href={item.links.github}>GitHub</LinkButton>
                 )}
                 {item.links?.video && (
-                  <a className="link-button" href={item.links.video} target="_blank" rel="noreferrer">{currentLang === 'zh' ? '影片 1' : 'Video 1'}</a>
+                  <LinkButton href={item.links.video}>{t('影片 1', 'Video 1')}</LinkButton>
                 )}
                 {item.links?.video2 && (
-                  <a className="link-button" href={item.links.video2} target="_blank" rel="noreferrer">{currentLang === 'zh' ? '影片 2' : 'Video 2'}</a>
+                  <LinkButton href={item.links.video2}>{t('影片 2', 'Video 2')}</LinkButton>
                 )}
                 {item.links?.paper && (
-                  <a className="link-button" href={item.links.paper} target="_blank" rel="noreferrer">
-                    {item.links.paper.includes('openreview.net') ? 'OpenReview' : (currentLang === 'zh' ? '報告/PDF' : 'Report/PDF')}
-                  </a>
+                  <LinkButton href={item.links.paper}>
+                    {item.links.paper.includes('openreview.net') ? 'OpenReview' : t('報告/PDF', 'Report/PDF')}
+                  </LinkButton>
                 )}
               </div>
             </div>
-          </div>
+          </article>
         ))}
       </div>
 
       {filtered.length === 0 && (
-        <div style={{ textAlign: 'center', opacity: 0.8, padding: '2rem 0' }}>
-          {currentLang === 'zh' ? '沒有符合的項目，請嘗試清除篩選或更改搜尋。' : 'No items found. Try clearing filters or changing your search.'}
+        <div className="portfolio-empty">
+          {t('沒有符合的項目，請嘗試清除篩選或更改搜尋。', 'No items found. Try clearing filters or changing your search.')}
         </div>
       )}
     </div>

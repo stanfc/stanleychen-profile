@@ -1,26 +1,44 @@
+/* 信頭（letterhead） */
 .header {
-  background: var(--bg-secondary);
-  backdrop-filter: blur(10px);
-  border-radius: 20px;
-  padding: 40px;
-  text-align: center;
-  margin-bottom: 30px;
-  box-shadow: 0 20px 40px var(--shadow-light);
-  border: 1px solid var(--border-overlay);
-  transition: transform 0.3s ease;
+  position: relative;
+  background-color: var(--sheet);
+  background-image: var(--sheet-grain);
+  background-size: 240px 240px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sheet);
+  box-shadow: var(--shadow-sheet);
+  padding: 44px 48px 28px;
+  margin-bottom: 24px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    "photo text"
+    "contact contact";
+  column-gap: 32px;
+  align-items: center;
 }
 
-.header:hover {
-  transform: translateY(-5px);
+/* 上緣雙線，像正式文件的抬頭 */
+.header::before {
+  content: "";
+  position: absolute;
+  left: 48px;
+  right: 48px;
+  top: 18px;
+  height: 4px;
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  opacity: 0.75;
 }
 
 .profile-img {
-  width: 150px;
-  height: 150px;
+  grid-area: photo;
+  width: 132px;
+  height: 132px;
   border-radius: 50%;
-  margin: 0 auto 20px;
   object-fit: cover;
-  box-shadow: 0 15px 30px var(--shadow-primary);
+  border: 4px solid var(--sheet);
+  box-shadow: 0 0 0 1px var(--rule-strong), 0 10px 24px var(--shadow-primary);
   animation: float 3s ease-in-out infinite;
   will-change: transform;
 }
@@ -31,88 +49,111 @@
     transform: translateY(0px);
   }
   50% {
-    transform: translateY(-10px);
+    transform: translateY(-6px);
   }
+}
+
+.header-text {
+  grid-area: text;
+  min-width: 0;
 }
 
 .name {
-  font-size: 2.5em;
-  margin-bottom: 10px;
-  background: var(--primary-gradient);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  font-family: var(--font-serif);
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  margin-bottom: 8px;
 }
 
 .title {
-  font-size: 1.3em;
-  color: #666;
-  margin-bottom: 20px;
+  font-size: 1.05rem;
+  color: var(--ink-soft);
+  letter-spacing: 0.02em;
 }
 
 .contact-info {
+  grid-area: contact;
   display: flex;
-  justify-content: center;
-  gap: 30px;
   flex-wrap: wrap;
-  margin-top: 20px;
+  gap: 6px 4px;
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
 }
 
 .contact-item {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 20px;
-  background: var(--hover-bg);
-  border-radius: 25px;
-  transition: all 0.3s ease;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  transition: background 0.2s ease, color 0.2s ease;
 }
 
-.contact-item:hover {
-  background: var(--hover-bg-strong);
-  transform: scale(1.05);
+.contact-item .icon-svg {
+  color: var(--accent);
+  flex-shrink: 0;
 }
 
-.github-link {
-  color: inherit;
-  text-decoration: none;
-  transition: color 0.3s ease;
+.contact-item:has(a):hover {
+  background: var(--accent-wash);
+  color: var(--ink);
 }
 
-.github-link:hover {
-  color: var(--primary-color);
-  text-decoration: underline;
-}
-
-.email-link {
-  color: inherit;
-  text-decoration: none;
-  transition: color 0.3s ease;
-}
-
-.email-link:hover {
-  color: var(--primary-color);
-  text-decoration: underline;
-}
-
+.github-link,
+.email-link,
 .phone-link {
   color: inherit;
   text-decoration: none;
-  transition: color 0.3s ease;
 }
 
+.github-link:hover,
+.email-link:hover,
 .phone-link:hover {
-  color: var(--primary-color);
   text-decoration: underline;
+  text-decoration-color: var(--accent-soft);
+  text-underline-offset: 3px;
 }
 
 @media (max-width: 768px) {
-  .contact-info {
-    flex-direction: column;
-    align-items: center;
+  .header {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "photo"
+      "text"
+      "contact";
+    text-align: center;
+    padding: 40px 20px 20px;
+    row-gap: 16px;
+  }
+
+  .header::before {
+    left: 20px;
+    right: 20px;
+  }
+
+  .profile-img {
+    margin: 0 auto;
+    width: 112px;
+    height: 112px;
   }
 
   .name {
-    font-size: 2em;
+    font-size: 1.9rem;
   }
-} 
+
+  .title {
+    font-size: 0.95rem;
+  }
+
+  .contact-info {
+    flex-direction: column;
+    align-items: center;
+    margin-top: 8px;
+  }
+}

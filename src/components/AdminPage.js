@@ -288,7 +288,7 @@ function ResearchTab({ onSave }) {
                   <div key={li} className="admin-row" style={{ marginBottom: '0.5rem', alignItems: 'center' }}>
                     <div className="admin-field">
                       <label>顯示文字</label>
-                      <input className="admin-input" value={link.label} placeholder="📃 View Report"
+                      <input className="admin-input" value={link.label} placeholder="View Report"
                         onChange={(e) => setListItem(lang, 'items', idx, 'links', item.links.map((l, i) => i === li ? { ...l, label: e.target.value } : l))} />
                     </div>
                     <div className="admin-field">
@@ -722,7 +722,7 @@ function ExperienceItemEditor({ item, idx, onChange, onRemove }) {
           <div key={li} className="admin-row" style={{ marginBottom: '0.5rem', alignItems: 'center' }}>
             <div className="admin-field">
               <label>顯示文字</label>
-              <input className="admin-input" value={link.label} onChange={(e) => setLink(li, 'label', e.target.value)} placeholder="🔗 查看專案" />
+              <input className="admin-input" value={link.label} onChange={(e) => setLink(li, 'label', e.target.value)} placeholder="查看專案" />
             </div>
             <div className="admin-field">
               <label>URL</label>
